@@ -1,0 +1,10 @@
+hotel_opex_share,nightly_rate_usd,break_even_occupancy,achievable_at_full_occupancy,noi_at_paper_occupancy_usd,opex_basis,rate_basis
+0.3,50,0.776612,True,-2717.5,paper_input,illustrative
+0.3,62.0,0.6263,True,310934.3,paper_input,paper p. 9
+0.3,75,0.517741,True,650723.75,paper_input,illustrative
+0.4,50,0.906047,True,-189415.0,analyst_scenario,illustrative
+0.4,62.0,0.730683,True,79429.4,analyst_scenario,paper p. 9
+0.4,75,0.604031,True,370677.5,analyst_scenario,illustrative
+0.5,50,1.087256,False,-376112.5,analyst_scenario,illustrative
+0.5,62.0,0.876819,True,-152075.5,analyst_scenario,paper p. 9
+0.5,75,0.724837,True,90631.25,analyst_scenario,illustrative

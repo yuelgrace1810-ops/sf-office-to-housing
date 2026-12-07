@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="430" viewBox="0 0 820 430">
+<rect width="820" height="430" fill="#fff"/>
+<g font-family="sans-serif" fill="#18253a">
+<text x="64" y="35" font-size="22" font-weight="bold">995 Market Street: the modeled limit is 95 homes</text>
+<text x="64" y="60" font-size="14">Whole-building baseline · Maximum capacity versus minimum pods to break even</text>
+<path d="M70 345.0 H766" stroke="#e3e8ef"/><text x="60" y="349.0" text-anchor="end" font-size="12">0</text>
+<path d="M70 294.0 H766" stroke="#e3e8ef"/><text x="60" y="298.0" text-anchor="end" font-size="12">50</text>
+<path d="M70 243.0 H766" stroke="#e3e8ef"/><text x="60" y="247.0" text-anchor="end" font-size="12">100</text>
+<path d="M70 192.0 H766" stroke="#e3e8ef"/><text x="60" y="196.0" text-anchor="end" font-size="12">150</text>
+<path d="M70 141.0 H766" stroke="#e3e8ef"/><text x="60" y="145.0" text-anchor="end" font-size="12">200</text>
+<path d="M70 90.0 H766" stroke="#e3e8ef"/><text x="60" y="94.0" text-anchor="end" font-size="12">250</text>
+<text x="70" y="369" text-anchor="middle" font-size="12">80</text>
+<text x="215" y="369" text-anchor="middle" font-size="12">85</text>
+<text x="360" y="369" text-anchor="middle" font-size="12">90</text>
+<text x="505" y="369" text-anchor="middle" font-size="12">95</text>
+<text x="650" y="369" text-anchor="middle" font-size="12">100</text>
+<text x="766" y="369" text-anchor="middle" font-size="12">104</text>
+<polyline points="70,97.13999999999999 99,104.28 128,112.44 157,119.57999999999998 186,127.74000000000001 215,134.88 244,143.04 273,150.18 302,158.34 331,165.48 360,173.64 389,180.78 418,188.94 447,196.07999999999998 476,204.24 505,211.38 534,219.54 563,226.68 592,234.84 621,241.98000000000002 650,250.14 679,257.28 708,265.44 737,272.58 766,280.74" fill="none" stroke="#016b65" stroke-width="3"/>
+<polyline points="70,229.74 99,228.72 128,227.7 157,226.68 186,225.66 215,224.64 244,223.62 273,222.6 302,221.57999999999998 331,220.56 360,219.54 389,218.51999999999998 418,217.5 447,216.48 476,214.44 505,213.42 534,212.4 563,211.38 592,210.35999999999999 621,209.34 650,208.32 679,207.3 708,206.28 737,205.26 766,204.24" fill="none" stroke="#a54121" stroke-width="3"/>
+<path d="M505 84 V345" stroke="#616d7f" stroke-dasharray="4 5"/>
+<path d="M534 84 V345" stroke="#616d7f" stroke-dasharray="4 5"/>
+<text x="418" y="393" text-anchor="middle" font-size="14">Senior housing units</text>
+<text x="73" y="418" fill="#016b65" font-size="14">● Space available (pods)</text>
+<text x="300" y="418" fill="#a54121" font-size="14">● Pods needed for annual operating break-even</text>
+</g></svg>

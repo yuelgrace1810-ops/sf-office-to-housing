@@ -1,0 +1,9 @@
+key,value,unit,basis
+filed_scope,40400,sq ft,SF Planning 2025 Housing Inventory p. 68 case 2025-003234PRJ
+whole_building,90000,sq ft,SF Planning 2025 Housing Inventory p. 68 case 2025-003234PRJ
+usable_shares,0.65|0.75|0.85,share,Illustrative share after building-wide deductions
+area_per_pod,60|80|100,sq ft,Illustrative hotel program area including allocated shared guest and service space
+prices,50|62|75,USD/night,62 from AMATYC p. 9; others illustrative
+occupancies,0.60|0.775|0.90,share,0.775 from AMATYC p. 9; others illustrative
+fixed_opex,200000|350000|500000,USD/year,Illustrative hotel fixed operating expenses
+variable_opex,12|18|24,USD/sold pod-night,Illustrative hotel variable expenses

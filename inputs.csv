@@ -1,0 +1,27 @@
+key,value,unit,source,page,source_url,classification,notes
+city_senior_units,5915,units,2025 AMATYC SRL paper,5-7,,paper_input,Targeted senior homes; paper describes 5915 people and uses one home per person
+usable_conversion_area_sqft,8190000,sq ft,2025 AMATYC SRL paper,5,https://www.cnbc.com/2022/12/30/two-of-san-franciscos-biggest-issues-office-vacancies-and-housing.html; https://www.moodyscre.com/insights/cre-news/only-13-percent-of-san-francisco-offices-are-viable-for-multifamily-conversion/; https://www.multifamilyrefinance.com/glossary/building-efficiency-ratio,derived_paper_input,90 million sq ft × 13 percent viable × 70 percent building efficiency
+senior_unit_area_sqft,600,sq ft per unit,2025 AMATYC SRL paper,5,https://2lifecommunities.org/sites/default/files/attachments/2021-10/2Life_Design_Guidelines_for_Aging_in_Community.pdf,paper_input,One-bedroom senior unit size
+senior_monthly_rent_usd,376,USD per unit-month,2025 AMATYC SRL paper,3 and 6,https://aspe.hhs.gov/topics/poverty-economic-mobility/poverty-guidelines,paper_input,Affordable rent based on the paper's HUD 30 percent rule applied to the cited poverty guideline
+senior_opex_per_unit_year_usd,17608,USD per unit-year,2025 AMATYC SRL paper,6-7,https://naahq.org/challenging-times-rental-housing-industry,paper_input,Annual senior-housing operating expense per unit
+senior_conversion_cost_per_unit_usd,472500,USD per unit,2025 AMATYC SRL paper,6-7,https://www.sf.gov/sites/default/files/2023-04/SPUR_Office-to-Residential_Conversion_in_SF.pdf,paper_input,Paper's selected conversion cost per senior unit
+pod_footprint_sqft,25.85,sq ft per pod,2025 AMATYC SRL paper,8-9 and 14,,paper_input,Paper states 2 m × 1.2 m footprint but does not provide a retrievable citation; excludes additional common-area gross-up
+hotel_price_per_night_usd,62,USD per occupied pod-night,2025 AMATYC SRL paper,9,,paper_input,Paper's selected capsule-hotel nightly price; paper mentions Expedia but does not include a full reference URL
+hotel_occupancy,0.775,share of nights occupied,2025 AMATYC SRL paper,9,,paper_input,Paper's midpoint assumption between 75 and 80 percent; the cited Stoyanchev reference has no bibliography entry/URL in the paper
+hotel_opex_share,0.30,share of gross hotel revenue,2025 AMATYC SRL paper,10,https://businessplan-templates.com/blogs/owners-make/capsule-hotel,paper_input,Paper assumes hotel operating expenses equal 30 percent of revenue
+hotel_installation_cost_per_pod_usd,5500,USD per pod,2025 AMATYC SRL paper,9,https://finmodelslab.com/blogs/startup-costs/capsule-hotel,paper_input,Installation cost
+hotel_ffe_cost_per_pod_usd,7500,USD per pod,2025 AMATYC SRL paper,9,https://finmodelslab.com/blogs/startup-costs/capsule-hotel,paper_input,Furniture fixtures and equipment
+hotel_inventory_cost_per_pod_usd,3500,USD per pod,2025 AMATYC SRL paper,9,https://finmodelslab.com/blogs/startup-costs/capsule-hotel,paper_input,Initial inventory and supplies
+hotel_it_fixed_cost_usd,75000,USD fixed,2025 AMATYC SRL paper,9,https://finmodelslab.com/blogs/startup-costs/capsule-hotel,paper_input,Information technology and software systems
+hotel_recruitment_fixed_cost_usd,67500,USD fixed,2025 AMATYC SRL paper,9,https://finmodelslab.com/blogs/startup-costs/capsule-hotel,paper_input,Receptionist and housekeeper recruitment costs
+pilot_senior_units,100,units,2025 AMATYC SRL paper,14,,paper_input,Proposed pilot senior homes
+pilot_pods,132,pods,2025 AMATYC SRL paper,14,,paper_input,Proposed pilot pods; use this explicit pilot count rather than scaling the citywide ratio
+analysis_days_per_year,365,days,Analyst convention,,,"analysis_convention","Calendar-year annualization used in the paper's revenue formula"
+pilot_common_area_multiplier_base,1.0,multiple of pod footprint,Analyst scenario,,,"analyst_scenario","Floor-footprint baseline only; architecture/common-area allocation is not specified in the paper"
+pilot_common_area_multiplier_low,1.25,multiple of pod footprint,Analyst scenario,,,"analyst_scenario","Illustrative gross-area stress case; not a sourced architectural standard"
+pilot_common_area_multiplier_high,1.5,multiple of pod footprint,Analyst scenario,,,"analyst_scenario","Illustrative gross-area stress case; not a sourced architectural standard"
+conversion_cost_multiplier_low,0.8,multiple of paper capex,Analyst scenario,,,"analyst_scenario","Illustrative capex sensitivity"
+conversion_cost_multiplier_base,1.0,multiple of paper capex,Analyst scenario,,,"analyst_scenario","Paper's capex assumption"
+conversion_cost_multiplier_high,1.2,multiple of paper capex,Analyst scenario,,,"analyst_scenario","Illustrative capex sensitivity"
+hotel_opex_stress_mid,0.40,share of gross hotel revenue,Analyst scenario,,,analyst_scenario,Illustrative operating cost stress
+hotel_opex_stress_high,0.50,share of gross hotel revenue,Analyst scenario,,,analyst_scenario,Illustrative operating cost stress
