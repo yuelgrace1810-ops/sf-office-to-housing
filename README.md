@@ -14,6 +14,10 @@ The project evaluates 1,458 modeled combinations across two area scopes for one 
 
 **Reproduce:** Run `python3 optimize_homes.py` from this directory with Python 3.10+. See [scenario results](optimized_housing.csv), [case inputs](building_case_inputs.csv), and the [original model notebook](analysis.ipynb).
 
+## DataSF office parcel screen
+
+The follow-up analysis screened **1,541 office parcels** with valid reported area from the FY 2025–26 DataSF tax roll. **255 parcels** met both modeled thresholds for the 100-home scenario. See the [results and assumptions](DataSF-results.md) and [Python script](datasf_screen.py).
+
 ## Original AMATYC model
 
 This project turns the financial model from Grace Lee's 2025 AMATYC Student Research League paper into a reproducible Python analysis. It asks which nightly-price and occupancy combinations let the proposed **100-home / 132-pod pilot** reach nonnegative annual combined NOI.
