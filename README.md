@@ -1,88 +1,18 @@
 # San Francisco Office-to-Housing Feasibility
 
-A Python scenario model that screens how many senior homes a hypothetical capsule hotel could support at 995 Market Street, subject to floor area and nonnegative annual operating income.
+Could revenue from a capsule hotel help cover the operating costs of affordable senior housing in a converted San Francisco office building?
 
-![Housing and pod trade-off at 995 Market Street](housing_tradeoff.svg)
+I developed the proposal in a paper I wrote over three weeks for the 2025 AMATYC Student Research League (SRL), a student mathematics research competition. The paper explored whether hotel revenue could help keep rents affordable for older adults in poverty. I later rebuilt the model in Python, tested how its assumptions change the result, and applied it to publicly reported office property areas.
 
-| Baseline, assuming the whole building is available | Pods that fit | Pods needed |
-|---|---:|---:|
-| 95 homes (modeled maximum) | 131 | 129 |
-| 96 homes | 123 | 130 |
-| 100 homes (original target) | 93 | 134 |
+[Read the original 2025 AMATYC SRL paper](amatyc-srl-2025-paper.pdf)
 
-The project evaluates 1,458 modeled combinations across two area scopes for one building. SF Planning supplies the area figures. Layout efficiency and hotel operating costs are scenario assumptions.
+## 1. Rebuild the original model
 
-**Reproduce:** Run `python3 optimize_homes.py` from this directory with Python 3.10+. See [scenario results](optimized_housing.csv), [case inputs](building_case_inputs.csv), and the [original model notebook](analysis.ipynb).
+The paper proposed a pilot with **100 senior homes and 132 capsule pods**. The [notebook](analysis.ipynb) reproduces both the citywide calculation and the pilot as separate scenarios. The citywide calculation implies about 30.35 pods per home, while the proposed pilot specifies 1.32. The Python reproduction yields a 36.94% citywide return on cost, which rounds to the paper’s 37% under its assumptions.
 
-## DataSF office parcel screen
+At $62 per night, 77.5% occupancy, and hotel operating expenses equal to 30% of revenue, the pilot produces about **$311,000 in annual net operating income (NOI)**. At that room rate, the modeled operating break-even occupancy is **62.6%**. Estimated pilot capital cost is about $49.57 million, giving a modeled return on cost of about 0.63%.
 
-The follow-up analysis screened **1,541 office parcels** with valid reported area from the FY 2025–26 DataSF tax roll. **255 parcels** met both modeled thresholds for the 100-home scenario. See the [results and assumptions](DataSF-results.md) and [Python script](datasf_screen.py).
-
-## Original AMATYC model
-
-This project turns the financial model from Grace Lee's 2025 AMATYC Student Research League paper into a reproducible Python analysis. It asks which nightly-price and occupancy combinations let the proposed **100-home / 132-pod pilot** reach nonnegative annual combined NOI.
-
-The pilot uses the paper's explicit **100 homes and 132 pods**. It does not scale the citywide pod ratio into the pilot. The paper's rounded citywide pod count implies about **30.35 pods per senior home**, while the pilot implies **1.32**.
-
-The Python reproduction yields **36.94% citywide ROC**, which rounds to the paper's reported 37% under its fixed assumptions. The notebook labels this as the original scenario, not a forecast.
-
-## Current model result
-
-At the paper's assumptions (62 USD per night, 77.5% occupancy, and hotel OPEX at 30% of hotel revenue), the pilot's modeled annual combined NOI is about **310,934 USD**:
-
-- Senior housing NOI: **−1,309,600 USD**
-- Capsule hotel NOI: **+1,620,534 USD**
-- Combined annual NOI: **+310,934 USD**
-- Break-even hotel occupancy at 62 USD/night: **about 62.6%**
-- Pilot capital cost under the paper's cost assumptions: **about 49.57M USD**
-- Combined return on cost at the base case: **about 0.63%**
-
-These are scenario outputs, not forecasts. Annual NOI is an operating measure; a positive NOI does not mean the project earns back its conversion cost. Changing capex changes ROC, not NOI, in this model.
-
-## Space treatment
-
-The paper gives a **25.85 sq ft pod footprint**, but does not specify a gross-area allowance for corridors, bathrooms, circulation, or hotel support space. The baseline pilot program therefore uses the stated footprint as a lower-bound space estimate:
-
-- 100 senior homes × 600 sq ft = 60,000 sq ft
-- 132 pods × 25.85 sq ft = 3,412 sq ft
-- Total baseline programmed area = **63,412 sq ft**, before common-area gross-up
-
-The notebook also shows 1.25× and 1.5× pod-area stress scenarios. Those multipliers are analyst scenarios, not sourced architectural standards. The pilot building's actual available area is unknown, so the analysis reports required area rather than claiming the plan fits.
-
-## Files
-
-- **analysis.ipynb** — walkthrough, base case, space scenarios, occupancy/price sensitivity, and capex/ROC sensitivity.
-- **inputs.csv** — source values, page references, units, and explicit labels for unsourced analyst scenarios.
-- **model.py** — reusable calculation functions.
-- **annual_noi_break_even.svg** — generated break-even heatmap; green indicates combined annual NOI ≥ 0.
-- **generate_artifacts.py** — regenerates the SVG with the Python standard library.
-- **tests/test_model.py** — checks zero-occupancy revenue, area limits, pilot ratio isolation, and base-case calculations.
-
-## Re-run
-
-Requires Python 3.10 or later. No third-party packages are needed for the model, tests, or chart generator.
-
-    python -m unittest discover -s tests -v
-    python generate_artifacts.py
-
-Open analysis.ipynb in Jupyter and run all cells for the walkthrough. The notebook needs the normal Jupyter/IPython environment to display the generated SVG inline.
-
-## Model boundaries
-
-- Hotel OPEX is modeled as 30% of hotel gross revenue, following the paper; no additional fixed annual operating costs are included.
-- Senior-housing OPEX and rent scale linearly by unit count.
-- Occupancy and nightly price affect annual hotel revenue and NOI.
-- Conversion cost affects project cost and ROC, not annual NOI.
-- The hotel space calculation starts with pod footprint and makes common-area gross-up a visible scenario. The pilot building's actual net usable area and code requirements are not supplied.
-- This is a sensitivity analysis, not an appraisal, architectural feasibility study, or investment recommendation.
-
-## Resume wording after review
-
-> Rebuilt an AMATYC office-to-housing feasibility model in Python; tested NOI/ROC calculations and mapped occupancy–nightly-rate combinations that make a 100-home/132-pod pilot's annual NOI nonnegative.
-
-Keep “tested” only while the included tests continue to pass, and describe the values as modeled scenarios.
-
-## Pilot stress tests
+### Stress test operating and capital assumptions
 
 Run **python3 stress.py** from the project directory to regenerate both CSV tables.
 
@@ -90,36 +20,50 @@ Run **python3 stress.py** from the project directory to regenerate both CSV tabl
 - **capital_stress.csv** varies housing conversion ($47.25M), per-pod setup ($2.178M), and fixed hotel startup ($142,500) independently by ±20%. Base costs come from pp. 6 and 9. Housing conversion has the largest effect at that stress size, moving modeled ROC between 0.527% and 0.775%. Annual NOI stays at $310,934 in this table.
 - The original heatmap uses the paper's 30% expense share. The notebook shows the other expense cases next to the baseline. Rates of $50 and $75, expense shares of 40% and 50%, and the capital cost changes are illustrative. At 25.85 sq ft of footprint per pod, the pilot requires at least 63,412 sq ft of programmed area. Building capacity and shared space requirements remain unknown.
 
-## Building case: 995 Market Street
+## 2. Apply the model to 995 Market Street
 
-Run `python3 building_case.py` to regenerate the 1,458 scenario rows. [SF Planning's 2025 Housing Inventory, printed p. 68](https://sfplanning.org/sites/default/files/resources/2026-04/2025_Housing_Inventory.pdf#page=76) lists about 40,400 sq ft in the filed conversion scope and about 90,000 sq ft in the existing building. The filing proposes 11 homes. Our 100-home plus hotel program is hypothetical, and the whole-building run assumes access to space outside the filing.
+[SF Planning’s 2025 Housing Inventory](https://sfplanning.org/sites/default/files/resources/2026-04/2025_Housing_Inventory.pdf#page=76) lists about 90,000 sq ft for the existing building and about 40,400 sq ft in the filed conversion scope. The filing proposes 11 homes. I used the two published areas to screen a hypothetical senior housing and capsule hotel program.
 
-The area screen first subtracts 60,000 sq ft for homes from the modeled usable area. The hotel receives the remainder, with 60–100 sq ft per pod including shared hotel space. Building-wide deductions and hotel shared space represent distinct categories in this simplified model. Minimum pods equal the rounded-up annual housing deficit plus hotel fixed costs, divided by each pod's annual contribution after variable expenses. An empty maximum indicates insufficient area for the homes alone. This area budget does not validate floor layouts, legal uses, access, or code compliance. Operating results exclude capital recovery.
+The building model deducts housing space from usable area and allocates the remainder to pods, including their share of hotel support space. It estimates the minimum pods needed to cover the housing shortfall and fixed hotel expenses, accounting for variable expenses per occupied pod-night. The optimizer finds the maximum whole number of homes that satisfies both constraints.
 
-| Midpoint assumptions | Filed conversion area | Hypothetical whole building |
-|---|---:|---:|
-| Area at 75% usable | 30,300 sq ft | 67,500 sq ft |
-| Maximum pods at 80 sq ft each | Housing alone exceeds area | 93 |
-| Minimum pods at $62 and 77.5% occupancy | 134 | 134 |
+![Housing and pod trade-off at 995 Market Street](housing_tradeoff.svg)
 
-The midpoint operating assumptions use $350,000 annual fixed hotel costs and $18 per sold pod-night. Cost and layout ranges are illustrative rather than building observations. Of 729 whole-building grid scenarios, 242 have modeled overlap, 244 fit the homes but miss the pod requirement, and 243 fall short on home area alone. Grid counts describe the scenarios selected, without probability weights.
-
-## Maximize housing within the area and operating budget
-
-Run `python3 optimize_homes.py` to regenerate `optimized_housing.csv`.
-For each scenario, the script starts at the housing-only area ceiling and
-tries whole housing counts in descending order. It returns the first count
-where the remaining area can fit the minimum pods required for annual NOI
-to be nonnegative. Zero means no positive housing count passes.
-
-| Scope | Baseline maximum homes | Pods required / capacity at maximum | Range across grid |
+| Baseline area scope | Maximum homes | Pods needed at that maximum | Pods that fit |
 |---|---:|---:|---:|
-| Filed area | 40 | 71 / 78 | 20–52 |
-| Hypothetical whole building | 95 | 129 / 131 | 59–119 |
+| Filed conversion area | 40 | 71 | 78 |
+| Hypothetical whole building | 95 | 129 | 131 |
 
-Baseline uses 75% usable area, 80 sq ft per pod, $62 per night, 77.5% occupancy,
-$350,000 in annual fixed hotel expenses, and $18 per occupied pod-night.
-These are planning scenarios, with the same sources and limits as the building
-case above. The filed-area result is a hypothetical program within that area.
-It does not describe the filed 11-home design or validate construction or
-capital recovery.
+At the original target of 100 homes, the whole-building baseline fits 93 pods and needs 134 to break even. The full grid contains 1,458 scenario combinations across both area scopes. See the [building inputs](building_case_inputs.csv) and [optimization results](optimized_housing.csv).
+
+## 3. Screen office parcels across San Francisco
+
+I applied the same baseline constraints to office parcels in the FY 2025–26 DataSF tax roll.
+
+| Screening step | Parcels |
+|---|---:|
+| Commercial office parcels in the extract | 1,818 |
+| Excluded for missing or nonpositive area | 277 |
+| Screened with positive reported area | 1,541 |
+| Fell short on area for 100 homes alone | 1,261 |
+| Had room for 100 homes but too few pods to break even | 25 |
+| Met both modeled thresholds | **255** |
+
+See the [DataSF results and assumptions](DataSF-results.md) and the [screening script](datasf_screen.py).
+
+## Reproduce the analysis
+
+The command-line scripts use Python 3.10+ and the standard library. The DataSF script needs network access. Open [analysis.ipynb](analysis.ipynb) in Jupyter for the original model walkthrough.
+
+| Command | Output |
+|---|---|
+| `python3 generate_artifacts.py` | Original pilot operating break-even chart |
+| `python3 stress.py` | Pilot operating and capital stress tables |
+| `python3 optimize_homes.py` | Building case scenarios and maximum housing counts |
+| `python3 datasf_screen.py` | Office parcel screening summary |
+| `python3 -m unittest discover -s tests -v` | Original model checks |
+
+## Scope and limitations
+
+The building and parcel screens use a baseline of 75% usable area, 600 sq ft per home, 80 sq ft per pod including shared hotel space, $62 per night, 77.5% occupancy, $350,000 annual fixed hotel expenses, and $18 per occupied pod-night. The [original model inputs](inputs.csv) record paper page references and mark analyst assumptions.
+
+Tax parcels can represent only part of a building. The screen is a starting point for researching vacancy, usable floor layouts, and conversion eligibility. Annual operating break-even leaves financing and capital recovery outside the screen.
