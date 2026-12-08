@@ -12,6 +12,8 @@ The paper proposed a pilot with **100 senior homes and 132 capsule pods**. The [
 
 At $62 per night, 77.5% occupancy, and hotel operating expenses equal to 30% of revenue, the pilot produces about **$311,000 in annual net operating income (NOI)**. At that room rate, the modeled operating break-even occupancy is **62.6%**. Estimated pilot capital cost is about $49.57 million, giving a modeled return on cost of about 0.63%.
 
+The paper reproduction uses hotel operating expenses as a percentage of revenue. The building and parcel screens use annual fixed costs plus a per-occupied-night expense.
+
 ### Stress test operating and capital assumptions
 
 Run **python3 stress.py** from the project directory to regenerate both CSV tables.
@@ -48,7 +50,7 @@ I applied the same baseline constraints to office parcels in the FY 2025–26 Da
 | Had room for 100 homes but too few pods to break even | 25 |
 | Met both modeled thresholds | **255** |
 
-See the [DataSF results and assumptions](DataSF-results.md) and the [screening script](datasf_screen.py).
+The screening script uses SQLite to group records by parcel and detect missing or conflicting areas, then applies the Python model. See the [DataSF results and assumptions](DataSF-results.md) and the [screening script](datasf_screen.py).
 
 ## Reproduce the analysis
 

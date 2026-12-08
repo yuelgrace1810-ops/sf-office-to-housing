@@ -1,5 +1,6 @@
 """Reproduce the 2025 DataSF office parcel screen with the baseline model."""
-from collections import defaultdict
+import argparse
+import sqlite3
 from json import load
 from math import isfinite
 from statistics import median
@@ -17,9 +18,7 @@ query = {
 }
 
 
-def main():
-    parcels = defaultdict(set)
-    row_count = missing_ids = 0
+def fetch_rows():
     offset = 0
     while True:
         url = "https://data.sf.gov/resource/wv5m-vpq2.json?" + urlencode(
@@ -27,30 +26,40 @@ def main():
         )
         with urlopen(url, timeout=45) as response:
             rows = load(response)
-        row_count += len(rows)
-        for row in rows:
-            parcel = row.get("parcel_number")
-            if not parcel:
-                missing_ids += 1
-                continue
-            areas = parcels[parcel]
-            try:
-                area = float(row.get("property_area"))
-            except (ValueError, TypeError):
-                continue
-            if isfinite(area) and area > 0:
-                areas.add(area)
+        yield from rows
         if len(rows) < query["$limit"]:
             break
         offset += len(rows)
 
+def positive_area(value):
+    try:
+        area = float(value)
+    except (TypeError, ValueError):
+        return None
+    return area if isfinite(area) and area > 0 else None
+
+
+def screen(rows):
+    with sqlite3.connect(":memory:") as db:
+        db.execute("CREATE TABLE office (parcel TEXT, area REAL)")
+        db.executemany("INSERT INTO office VALUES (?, ?)", (
+            (row.get("parcel_number") or None, positive_area(row.get("property_area")))
+            for row in rows
+        ))
+        row_count, missing_ids = db.execute(
+            "SELECT COUNT(*), COUNT(*) - COUNT(parcel) FROM office"
+        ).fetchone()
+        parcels = db.execute("""
+            SELECT COUNT(DISTINCT area), MIN(area)
+            FROM office WHERE parcel IS NOT NULL GROUP BY parcel
+        """).fetchall()
+
     inputs, _ = load_inputs()
     results = []
     below_area = 0
-    for areas in parcels.values():
-        if len(areas) != 1:
+    for area_count, area in parcels:
+        if area_count != 1:
             continue
-        area, = areas
         row = dict(area_sqft=area, usable_share=.75, sqft_per_pod=80,
                    nightly_rate=62, occupancy=.775, fixed_opex=350000,
                    variable_opex=18)
@@ -58,14 +67,17 @@ def main():
         below_area += area * .75 < 100 * inputs.senior_unit_area_sqft
         results.append(homes)
     passes = sum(h >= 100 for h in results)
-    print(dict(rows=row_count, unique_parcels=len(parcels), missing_ids=missing_ids,
-               missing_positive_area=sum(not a for a in parcels.values()),
-               conflicting_area=sum(len(a) > 1 for a in parcels.values()),
+    return dict(rows=row_count, unique_parcels=len(parcels), missing_ids=missing_ids,
+               missing_positive_area=sum(n == 0 for n, _ in parcels),
+               conflicting_area=sum(n > 1 for n, _ in parcels),
                screened=len(results), below_housing_area=below_area,
                housing_area_passes_but_under_target=len(results)-below_area-passes,
                meets_target=passes, zero_homes=sum(h == 0 for h in results),
-               median_homes=median(results) if results else None))
+               median_homes=median(results) if results else None)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--input", type=argparse.FileType("r"), help="Optional saved DataSF JSON extract")
+    args = parser.parse_args()
+    print(screen(load(args.input) if args.input else fetch_rows()))
